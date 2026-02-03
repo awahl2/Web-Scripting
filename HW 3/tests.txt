@@ -1,0 +1,26 @@
+Expected duplicate page from HW 2
+    CSS didn't show up -> forgot to add CSS file
+
+Expected CSS file to show up
+    Page showed as intended.
+
+Expected Colors to change
+    Colors changed, but I wasn't a fan. Too much.
+
+Contrast check: https://webaim.org/resources/contrastchecker/
+    Passed
+
+Focus Visibility
+    Not passed
+
+Changed some colors around to add more visibility. (The colors were bothering me.)
+    Passed; shows up as intended
+
+Edited focus visibility
+    Showed up as intended, colors contrasted a little more.
+
+Focus Visibility
+    Passed
+
+Responsive Sanity
+    Passed, no horizontal scroll at 375px width

@@ -1,0 +1,342 @@
+/* ===================================
+   DESIGN TOKENS
+   =================================== */
+
+:root {
+    /* Color Tokens */
+    --color-bg: #FFFFFF;           /* White background */
+    --color-surface: #F8F9FA;      /* Light gray surface */
+    --color-text: #2B4141;         /* Dark Slate Grey text */
+    --color-text-muted: #426A5A;   /* Deep Teal muted text */
+    --color-accent: #984447;       /* Burnt Rose accent */
+    --color-accent-hover: #7d3639; /* Darker Burnt Rose on hover */
+    --color-card: #FFFFFF;         /* White card background */
+    
+    /* Typography Tokens */
+    --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-heading: 'Georgia', serif;
+    --font-sm: 0.875rem;    /* 14px */
+    --font-base-size: 1rem; /* 16px */
+    --font-lg: 1.125rem;    /* 18px */
+    --font-xl: 1.5rem;      /* 24px */
+    --font-2xl: 2rem;       /* 32px */
+    --font-3xl: 2.5rem;     /* 40px */
+    
+    /* Spacing Tokens */
+    --gap-sm: 1rem;
+    --gap-md: 1.5rem;
+    --gap-lg: 2rem;
+    --gap-xl: 3rem;
+    
+    /* Radius Tokens */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+}
+
+/* ===================================
+   RESET & BASE STYLES
+   =================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    font-size: var(--font-base-size);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin-bottom: var(--gap-sm);
+}
+
+h1 {
+    font-size: var(--font-3xl);
+}
+
+h2 {
+    font-size: var(--font-2xl);
+}
+
+h3 {
+    font-size: var(--font-xl);
+}
+
+p {
+    margin-bottom: var(--gap-sm);
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+/* Preserve focus outlines for accessibility */
+a:focus,
+button:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===================================
+   CONTAINER
+   =================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--gap-lg);
+}
+
+/* ===================================
+   HERO SECTION (GRID SECTION A)
+   =================================== */
+
+.hero {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%);
+    text-align: center;
+    padding: var(--gap-xl) 0;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, var(--font-3xl));
+    margin-bottom: var(--gap-md);
+    color: var(--color-text);
+}
+
+.hero p {
+    font-size: var(--font-lg);
+    color: var(--color-text-muted);
+    max-width: 700px;
+    margin: 0 auto var(--gap-lg);
+    line-height: 1.8;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(152, 68, 71, 0.3);
+}
+
+.cta-button:hover {
+    background-color: var(--color-accent-hover);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(152, 68, 71, 0.4);
+}
+
+/* ===================================
+   GAMES SECTION (GRID SECTION B)
+   =================================== */
+
+.games-section {
+    padding: var(--gap-xl) 0;
+    background-color: #FBF6F2;
+}
+
+.games-section h2 {
+    text-align: center;
+    margin-bottom: var(--gap-lg);
+    color: var(--color-text);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--gap-lg);
+    padding: var(--gap-md) 0;
+}
+
+.card {
+    background-color: var(--color-card);
+    padding: var(--gap-lg);
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(43, 65, 65, 0.08);
+    border: 2px solid #E09F7D;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(152, 68, 71, 0.15);
+    border-color: #984447;
+}
+
+.card h3 {
+    color: var(--color-accent);
+    margin-bottom: var(--gap-sm);
+    position: relative;
+    padding-bottom: var(--gap-sm);
+}
+
+.card h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #984447 0%, #E09F7D 100%);
+    border-radius: 2px;
+}
+
+.card p {
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+    font-size: var(--font-base-size);
+}
+
+/* ===================================
+   ABOUT SECTION
+   =================================== */
+
+.about-section {
+    padding: var(--gap-xl) 0;
+    background-color: var(--color-bg);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-xl);
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.about-text h2 {
+    margin-bottom: var(--gap-md);
+    color: var(--color-text);
+    position: relative;
+    display: inline-block;
+}
+
+.about-text h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #426A5A 0%, #7FB685 100%);
+    border-radius: 2px;
+}
+
+.about-text p {
+    color: var(--color-text-muted);
+    font-size: var(--font-lg);
+    margin-bottom: var(--gap-md);
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+}
+
+.about-image img {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+}
+
+/* ===================================
+   CONTACT SECTION
+   =================================== */
+
+.contact-section {
+    padding: var(--gap-xl) 0;
+    background-color: var(--color-surface);
+    text-align: center;
+}
+
+.contact-section h2 {
+    margin-bottom: var(--gap-lg);
+    color: var(--color-text);
+}
+
+.contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--gap-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-link {
+    display: block;
+    padding: var(--gap-md);
+    background-color: #FFFFFF;
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+    border: 2px solid #7FB685;
+}
+
+.contact-link:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(152, 68, 71, 0.15);
+}
+
+.link-text {
+    font-weight: 600;
+    font-size: var(--font-lg);
+    color: var(--color-text);
+}
+
+.contact-link:hover .link-text {
+    color: var(--color-accent);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 80vh;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-links {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,8 @@
+1. What does the <head> section do for this page?
+The header section is where the important information about the page is stored (ex. the title, the CSS and other files, etc.)
+
+2. Why is alt text important—beyond “for screen readers”?
+Another purpose of alt text is for if an image doesn't load or for accessibility purposes.
+
+3. What’s the difference between <h1> and just making text large?
+H1 can indicate to someone who may not be able to visibly see the web page that something is a heading or is important.
