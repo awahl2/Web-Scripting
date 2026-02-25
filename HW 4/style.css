@@ -1,0 +1,249 @@
+:root {
+    /* Color tokens */
+    --bg:       #EAE8E1;
+    --surface:  #ffffff;
+    --text:     #3A210C;
+    --accent:   #6C4C35;
+    --muted:    #6B5344;
+    --detail:   #C49D91;
+
+    /* Type tokens */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-base:    'Lato', 'Helvetica Neue', sans-serif;
+
+    /* Type scale */
+    --step--1:  0.8rem;
+    --step-0:   1rem;
+    --step-1:   1.25rem;
+    --step-2:   1.563rem;
+    --step-3:   1.953rem;
+    --step-4:   2.441rem;
+
+    /* Spacing tokens */
+    --space-xs:  0.25rem;
+    --space-sm:  0.5rem;
+    --space-md:  1rem;
+    --space-lg:  1.75rem;
+    --space-xl:  3rem;
+
+    /* Radius token */
+    --radius:    6px;
+    --radius-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-base);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-xl) var(--space-md);
+
+    /* texturing :) */
+    background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* THE beaN */
+.bean-mark {
+    display: block;
+    margin: 0 auto var(--space-md);
+    width: 48px;
+    height: 48px;
+}
+
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    width: 100%;
+    max-width: 480px;
+    box-shadow:
+    0 2px 4px rgba(58,33,12,.06),
+    0 8px 24px rgba(58,33,12,.10),
+    0 0 0 1px rgba(192,169,145,.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--warm), var(--detail));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.card-header h1 {
+    font-family: var(--font-heading);
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.card-header h1 em {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.card-header p {
+    font-size: var(--step--1);
+    color: var(--muted);
+    margin-top: var(--space-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--muted);
+    opacity: .4;
+}
+
+/* Field */
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-md);
+}
+
+label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-xs);
+}
+
+input:not([type="checkbox"]):not([type="submit"]),
+select {
+    padding: var(--space-sm) var(--space-md);
+    border: 1.5px solid var(--muted);
+    border-radius: var(--radius);
+    font-family: var(--font-base);
+    font-size: var(--step-0);
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C4C35' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-md) center;
+    padding-right: 2.5rem;
+}
+
+/* Focus state */
+.field:focus-within label { color: var(--text); }
+.field:focus-within input:not([type="checkbox"]):not([type="submit"]),
+.field:focus-within select {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(108,76,53,.12);
+    outline: none;
+}
+
+/* Validation states */
+input:not([type="checkbox"]):not([type="submit"]):not(:placeholder-shown):invalid {
+    border-color: #b94040;
+    background: #fdf5f5;
+}
+input:not([type="checkbox"]):not([type="submit"]):not(:placeholder-shown):valid {
+    border-color: #5a8a5a;
+}
+
+small {
+    color: var(--muted);
+    font-size: var(--step--1);
+    margin-top: var(--space-xs);
+    line-height: 1.4;
+}
+
+/* Checkbox*/
+.field--check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    background: var(--bg);
+    border: 1.5px solid var(--muted);
+    border-radius: var(--radius);
+    padding: var(--space-sm) var(--space-md);
+}
+
+.field--check input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.field--check label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: var(--step-0);
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* Submit */
+.btn-submit {
+    width: 100%;
+    margin-top: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-base);
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, transform .1s, box-shadow .2s;
+    box-shadow: 0 2px 8px rgba(58,33,12,.18);
+}
+
+.btn-submit:hover {
+    background: var(--warm);
+    box-shadow: 0 4px 16px rgba(160,102,61,.25);
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(58,33,12,.18);
+}

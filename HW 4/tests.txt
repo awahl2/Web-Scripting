@@ -1,0 +1,10 @@
+(For reference, I had about a week between when I started and finished this project.)
+
+Added basic forms -> They showed up and worked as intended
+Added checks to see if the inputs were valid -> showed up red when the input was invalid
+Added card to the page for stylistic purposes -> looked pretty (but took awhile)
+Added more sylistic elements to incorporate the color palette -> also looked good but took awhile
+Adjusted colors for the text and page -> Failed contrast checker
+Adjusted color from #C0A991 to #6B5344 for the muted color -> Passed color contrast checker
+I forgot to add this, but they were autocompleting properly too as I tested them :>
+ 
